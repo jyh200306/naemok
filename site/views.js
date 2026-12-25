@@ -144,7 +144,24 @@ export function about(c) {
   return `<div class="wrap" style="padding-bottom:80px">${crumb(['홈', '#home'], ['판정 기준과 출처'])}<h1 class="display-lg" style="margin-top:20px">판정 기준과 출처</h1><p class="lead" style="margin-top:10px">정책 정보는 ${c.data.asOf}에 확인했어요. 공공기관 자료 ${n('official')}개, 언론과 모집 공고 ${n('press')}개, 정리 글 ${n('secondary')}개를 썼어요.</p>
 <section class="block"><h2 class="heading-sm">이렇게 판정해요</h2><ul class="bul" style="margin-top:8px"><li>정해진 규칙으로만 판정해요. 같은 조건이면 늘 같은 결과가 나와요.</li><li>AI는 문장을 읽어 칸을 채우거나 결과를 설명할 때만 써요. 판정에는 쓰지 않아요.</li><li>출처에서 확인하지 못한 조건은 "확인 필요"로 남겨요.</li></ul></section>
 <section class="block"><h2 class="heading-sm">알아 두세요</h2><ul class="bul" style="margin-top:8px"><li>아직 실험 단계의 서비스이고, 정부 기관과 관련이 없어요.</li><li>2027년 기준 대부분은 세부 공고가 나오기 전 내용이에요.</li><li>서울시와 중앙정부 제도만 있어요. 다른 지역 제도는 없어요.</li></ul></section>
-<section class="block"><h2 class="heading-sm">출처 전체</h2><ul class="srcs">${[...srcs.values()].map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><small>${KIND[s.kind]}${s.published ? `, ${s.published} 게시` : ''}</small></li>`).join('')}</ul></section></div>`;
+<section class="block"><h2 class="heading-sm">출처 전체</h2><ul class="srcs">${[...srcs.values()].map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><small>${KIND[s.kind]}${s.published ? `, ${s.published} 게시` : ''}</small></li>`).join('')}</ul></section>
+<section class="block"><button class="btn line" type="button" data-act="obreplay">처음 안내 다시 보기</button></section></div>`;
+}
+
+/* ---------- 첫 방문 온보딩 ---------- */
+const OB = [
+  { eb: '시작하기 전에', h: '조건 몇 개면\n받을 지원이 나와요', b: '서울시·중앙정부 청년 지원 14개를 모아놨어요. 나이, 사는 곳, 소득만 답해도 3분 안에 알 수 있어요.', ico: 'compass' },
+  { eb: '이것만은 알아두세요', h: '여기서 신청이\n끝나지는 않아요', b: '조건을 미리 따져보고 서류를 준비하는 곳이에요. 실제 신청은 각 공식 사이트에서 직접 해요. "신청 연습"도 화면 안에서만 끝나요.', ico: 'shield' },
+  { eb: '입력 전에 약속할게요', h: '이름도 계좌도\n묻지 않아요', b: '입력한 내용은 지금 쓰는 브라우저에만 저장돼요. 확인하지 못한 조건은 "확인 필요"로 남기지, 추측해서 통과라고 하지 않아요.', ico: 'lock' },
+];
+const obDots = (i, n) => `<div class="dots" role="status" aria-label="${n}단계 중 ${i + 1}단계">${Array.from({ length: n }, (_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>`;
+export function onboard(c) {
+  const i = c.obStep;
+  if (i < OB.length) {
+    const s = OB[i];
+    return `<div class="obcard"><button class="obskip" type="button" data-act="obskip">건너뛰기</button><div class="ic">${icon(s.ico, 28)}</div><p class="eb">${esc(s.eb)}</p><h2 tabindex="-1">${esc(s.h).replace(/\n/g, '<br>')}</h2><p class="body">${esc(s.b)}</p><div class="spacer"></div><button class="btn black" type="button" data-act="obnext">다음</button>${obDots(i, OB.length + 1)}</div>`;
+  }
+  return `<div class="obcard"><div class="ic">${icon('play', 28)}</div><p class="eb">준비됐어요</p><h2 tabindex="-1">내 조건을<br>넣어볼까요?</h2><p class="body">아는 것만 골라도 결과가 나와요. 답할수록 더 정확해져요.</p><div class="spacer"></div><button class="btn buy" type="button" data-act="obfinish" data-go="find">조건 입력 시작</button><button class="btn line" type="button" data-act="obfinish" data-go="programs">제도부터 둘러볼게요</button>${obDots(OB.length, OB.length + 1)}</div>`;
 }
 export const footer = (c) => `<div class="wrap"><div class="cols"><div><h2>지원 찾기</h2><ul><li><a href="#find">조건 입력</a></li><li><a href="#results">내 결과</a></li><li><a href="#calendar">2027 달력</a></li></ul></div><div><h2>분야</h2><ul>${c.data.areas.map((a) => `<li><a href="#programs" data-area="${a.id}">${a.name}</a></li>`).join('')}</ul></div><div><h2>안내</h2><ul><li><a href="#faq">자주 묻는 질문</a></li><li><a href="#about">판정 기준과 출처</a></li></ul></div><div><h2>공식 사이트</h2><ul>${[['복지로', 'https://www.bokjiro.go.kr'], ['고용24', 'https://www.work24.go.kr'], ['청년몽땅정보통', 'https://youth.seoul.go.kr'], ['서울주거포털', 'https://housing.seoul.go.kr']].map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul></div></div><div class="legal"><p>참고용 판정이에요. 최종 결정은 소관 기관이 해요. 신청 전에 공식 공고를 꼭 확인하세요.</p><p>내몫은 정부 기관과 관련이 없는 실험 단계 서비스예요. 정책 정보 기준일 ${c.data.asOf}.</p></div></div>`;
 export const drawer = () => `<div class="top"><b class="logo">메뉴</b><button class="x" type="button" data-act="close" aria-label="메뉴 닫기">${icon('close')}</button></div><ul>${[['#home', '홈'], ['#programs', '전체 제도'], ['#calendar', '2027 달력'], ['#faq', '자주 묻는 질문'], ['#about', '판정 기준과 출처']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul><a class="btn black" href="#find">내 지원 찾기</a>`;

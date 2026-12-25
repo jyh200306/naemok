@@ -9,6 +9,8 @@ import { toICS } from './ics.js';
 const $ = (id) => document.getElementById(id);
 const KEY = 'naemok-v1';
 const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 저장이 막힌 환경 */ } }, clear() { try { localStorage.removeItem(KEY); } catch { /* 위와 같음 */ } } };
+const OB_KEY = 'naemok-onboarded';
+const obSeen = { get() { try { return !!localStorage.getItem(OB_KEY); } catch { return false; } }, set() { try { localStorage.setItem(OB_KEY, '1'); } catch { /* 위와 같음 */ } } };
 const pad = (n) => String(n).padStart(2, '0'), now = new Date(), today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 const PRESETS = [
   { id: 'grad', name: '졸업 후 구직 중', p: { birthYear: 2001, military: 18, sido: '서울', registered: 'yes', movedAt: '2026-11', housing: 'monthly', deposit: 1000, rent: 55, ownsHome: 'no', income: 0, work: 'none', school: 'graduated', trips15: 'yes', transitSpend: 6 } },
@@ -16,7 +18,7 @@ const PRESETS = [
   { id: 'leave', name: '이사를 앞둔 휴학생', p: { birthYear: 2003, sido: '경기', planSeoul: 'yes', housing: 'planned', deposit: 500, rent: 50, ownsHome: 'no', income: 80, work: 'part', school: 'leave', trips15: 'yes', transitSpend: 8 } },
 ];
 // c: 화면이 읽는 모든 값
-const c = { data: null, today, presets: PRESETS, state: { profile: {}, preset: null, docs: {}, mock: {} }, results: [], sum: null, profile: {}, empty: true, area: 'all', query: '', say: '', sayMsg: '', more: false, onlyMine: false, ai: null, dl: null, answer: '' };
+const c = { data: null, today, presets: PRESETS, state: { profile: {}, preset: null, docs: {}, mock: {} }, results: [], sum: null, profile: {}, empty: true, area: 'all', query: '', say: '', sayMsg: '', more: false, onlyMine: false, ai: null, dl: null, answer: '', obStep: 0 };
 const save = () => store.set(c.state);
 
 // 보이지 않는 질문의 값은 판정에 넣지 않는다 (예: 전세로 바꾸면 남아 있던 월세 금액)
@@ -51,6 +53,11 @@ function setField(k, v) {
 /* ---------- 메뉴 ---------- */
 function openMenu() { $('drawer').innerHTML = V.drawer(); $('drawer').hidden = false; $('menu').setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; $('drawer').querySelector('button').focus(); }
 function closeMenu(back) { if ($('drawer').hidden) return; $('drawer').hidden = true; $('menu').setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; if (back) $('menu').focus(); }
+
+/* ---------- 첫 방문 온보딩 ---------- */
+function drawOnboard() { $('onboard').innerHTML = V.onboard(c); $('onboard').querySelector('h2')?.focus({ preventScroll: true }); }
+function showOnboard() { c.obStep = 0; drawOnboard(); $('onboard').hidden = false; document.body.style.overflow = 'hidden'; }
+function hideOnboard() { $('onboard').hidden = true; document.body.style.overflow = ''; obSeen.set(); }
 
 /* ---------- 문장 읽기와 Claude ---------- */
 const aiError = (e) => ({ not_granted: 'Claude 사용이 허용되지 않았어요. "문장으로 채우기"는 그대로 쓸 수 있어요.', rate_limited: '지금은 사용량이 많아요. 잠시 뒤에 다시 시도하세요.' }[e?.code] || '답을 받지 못했어요. 다시 시도하세요.');
@@ -90,6 +97,10 @@ const ACT = {
   mock() { c.state.mock[view.slice(2)] = { no: `연습-${today.replace(/-/g, '')}-${1000 + Math.floor(Math.random() * 9000)}` }; save(); redraw('[data-act=mockreset]'); },
   mockreset() { delete c.state.mock[view.slice(2)]; save(); redraw('#agree'); },
   async ics() { try { await c.dl.save({ filename: '2027 청년지원 일정.ics', data: toICS(E.calendar(c.results)) }); $('icsmsg').textContent = '예상 시작일 2주 전에 일정이 들어가요.'; } catch { $('icsmsg').textContent = '파일을 저장하지 않았어요.'; } },
+  obnext() { c.obStep++; drawOnboard(); },
+  obskip: hideOnboard,
+  obfinish(b) { hideOnboard(); if (location.hash === `#${b.dataset.go}`) go(); else location.hash = b.dataset.go; },
+  obreplay: showOnboard,
 };
 function bind() {
   document.addEventListener('click', (e) => {
@@ -141,6 +152,7 @@ async function start(hot) {
   const s = hot?.profile ? hot : store.get();
   if (s?.profile) c.state = { profile: cleanAll(s.profile), preset: s.preset || null, docs: s.docs || {}, mock: s.mock || {} };
   compute(); $('menu').innerHTML = icon('menu'); $('footer').innerHTML = V.footer(c); bind(); view = route(); draw(); connect();
+  if (!location.hash && c.empty && !obSeen.get()) showOnboard();
   window.claude?.hot?.snapshot?.(() => c.state);
 }
 const boot = (h) => start(h).catch((e) => { console.error(e); $('main').innerHTML = '<div class="wrap sec"><h1 class="display-lg">정책 정보를 불러오지 못했어요</h1><p class="lead">페이지를 새로 고쳐 주세요.</p></div>'; });
