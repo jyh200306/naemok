@@ -11,5 +11,8 @@ const P = {
   menu: '<path d="M5 9h22M5 16h22M5 23h22"/>',
   close: '<path d="m7 7 18 18M25 7 7 25"/>',
   down: '<path d="m8 12 8 8 8-8"/>',
+  compass: '<circle cx="16" cy="16" r="12"/><path d="M20 12l-3 7-7 3 3-7z"/>',
+  shield: '<path d="M16 4 26 8v7c0 7-4.500 11-10 13-5.500-2-10-6-10-13V8z"/><path d="m11 16 3 3 7-7"/>',
+  play: '<circle cx="16" cy="16" r="12"/><path d="M13 10.500 21 16l-8 5.500z"/>',
 };
 export const icon = (n, size = 24) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
