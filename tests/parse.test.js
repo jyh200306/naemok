@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseText } from '../site/parse.js';
+import { clean, cleanAll } from '../site/fields.js';
+const has = (text, want) => { const p = parseText(text); for (const [k, v] of Object.entries(want)) assert.deepEqual(p[k], v, `${k} in ${JSON.stringify(p)}`); };
+test('PRD 예문에서 4개 이상 뽑는다', () => { const s = '서울에서 월세로 살 예정인 25살 남자, 이번에 졸업했고 인턴이나 신입 자리 찾고 있어요'; has(s, { birthYear: 2001, planSeoul: 'yes', housing: 'planned', school: 'graduated', work: 'none' }); assert.equal(parseText(s).sido, undefined); });
+test('재직자 문장', () => has('서울 살고 있는 01년생 계약직이고 보증금 1000만원에 월세 55만원, 월급 250만원 받아요', { birthYear: 2001, sido: '서울', housing: 'monthly', deposit: 1000, rent: 55, income: 250, work: 'full' }));
+test('억 단위와 연봉', () => has('경기도에 거주하는 1995년생, 전세 보증금 1억 2천, 연봉 3600만원 직장인', { birthYear: 1995, sido: '경기', housing: 'jeonse', deposit: 12000, income: 300, work: 'full' }));
+test('보증금/월세 줄임 표기', () => has('서울 거주 휴학생이고 500/45 원룸 자취, 알바해요', { deposit: 500, rent: 45, housing: 'monthly', school: 'leave', work: 'part' }));
+test('부모님 집, 군 복무', () => has('부산에 살고 부모님이랑 같이 살아요. 군 복무 18개월, 취준생', { sido: '기타', housing: 'parents', military: 18, work: 'none' }));
+test('근린생활시설', () => has('근린생활시설 원룸에 월세 50', { building: 'commercial', rent: 50 }));
+test('관계없는 문장은 비워 둔다', () => assert.deepEqual(parseText('안녕하세요 오늘 날씨 좋네요'), {}));
+test('검증: 범위를 벗어나거나 모르는 값은 버린다', () => { assert.equal(clean('birthYear', 1800), null); assert.equal(clean('sido', '<script>'), null); assert.equal(clean('rent', 'abc'), null); assert.equal(clean('movedAt', '2026-13'), null); assert.deepEqual(cleanAll({ income: '1,200', hack: 1, work: 'boss', __proto__: null }), { income: 1200 }); });

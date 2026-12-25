@@ -1,0 +1,2345 @@
+{
+ "asOf": "2026-12-25",
+ "median": {
+  "2026": [
+   2564238,
+   4199292,
+   5359036,
+   6494738,
+   7556719,
+   8555952
+  ],
+  "2027": [
+   2736042,
+   4480645,
+   5718091,
+   6929885,
+   8063019,
+   9129201
+  ]
+ },
+ "medianSources": [
+  {
+   "title": "보건복지부 · 기준 중위소득",
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708010900",
+   "kind": "official",
+   "published": null
+  },
+  {
+   "title": "유가크루 · 2027 기준중위소득 표",
+   "url": "https://www.yugacrew.com/crewletter/median-income-2027",
+   "kind": "secondary",
+   "published": null
+  }
+ ],
+ "highlights": [
+  {
+   "id": "rent-molit",
+   "name": "청년월세 지원",
+   "label": "1인 가구 월 소득 상한",
+   "before": 154,
+   "after": 274,
+   "unit": "만 원",
+   "note": "기준 중위소득 60%에서 100%로",
+   "source": {
+    "title": "삼쩜삼 블로그 · 2027 청년월세 지원(예산 통과 후)",
+    "url": "https://blog.3o3.co.kr/housing-subsidy-youth-rent/",
+    "kind": "secondary",
+    "published": null
+   }
+  },
+  {
+   "id": "kua1",
+   "name": "구직촉진수당",
+   "label": "매달 받는 수당",
+   "before": 60,
+   "after": 65,
+   "unit": "만 원",
+   "note": "최대 6개월 동안",
+   "source": {
+    "title": "헤럴드경제 · 2027 구직촉진수당 65만 원, 첫취업지원제도",
+    "url": "https://biz.heraldcorp.com/article/10972453",
+    "kind": "press",
+    "published": "2026-12-17"
+   }
+  },
+  {
+   "id": "future-saving",
+   "name": "청년미래적금",
+   "label": "일반형 소득 요건",
+   "beforeText": "총급여 7,500만 원 이하",
+   "afterText": "요건 없음",
+   "note": "1분기 3차 모집부터",
+   "source": {
+    "title": "아주경제 · 청년미래적금 2차 결과와 3차 계획",
+    "url": "https://www.ajunews.com/view/20261204094416920",
+    "kind": "press",
+    "published": "2026-12-04"
+   }
+  }
+ ],
+ "areas": [
+  {
+   "id": "home",
+   "name": "집"
+  },
+  {
+   "id": "job",
+   "name": "구직"
+  },
+  {
+   "id": "career",
+   "name": "일경험·교육"
+  },
+  {
+   "id": "money",
+   "name": "생활·저축"
+  }
+ ],
+ "policies": [
+  {
+   "id": "rent-molit",
+   "area": "home",
+   "name": "청년월세 지원",
+   "agency": "국토교통부",
+   "short": "청년월세",
+   "one": "월세를 매달 최대 20만 원씩 2년 동안 지원해요",
+   "applyUrl": "https://www.bokjiro.go.kr",
+   "applyAt": "복지로 또는 주민센터",
+   "contact": "1599-0001",
+   "docs": [
+    {
+     "name": "임대차계약서 사본",
+     "how": "계약할 때 받은 계약서를 스캔하거나 사진으로 찍어요",
+     "auto": false
+    },
+    {
+     "name": "월세 이체 내역",
+     "how": "은행 앱에서 이체확인증을 PDF로 받아요",
+     "auto": false
+    },
+    {
+     "name": "가족관계증명서",
+     "how": "전자가족관계등록시스템에서 무료로 떼요",
+     "auto": false
+    },
+    {
+     "name": "통장 사본",
+     "how": "은행 앱에서 통장 사본을 저장해요",
+     "auto": false
+    }
+   ],
+   "docsNote": "복지로 공지에 서류 목록이 없어 비슷한 사업의 서류로 적었어요. 신청 화면에서 확인하세요.",
+   "exclusiveWith": [
+    "rent-seoul"
+   ],
+   "exclusiveNote": "서울시 청년월세지원과 겹쳐 받을 수 없어요.",
+   "selfChecks": [
+    "전에 이 지원을 받았다면 남은 횟수만 받을 수 있어요",
+    "보증금과 관리비는 지원하지 않아요"
+   ],
+   "editions": [
+    {
+     "id": "2026",
+     "label": "2026년 기준",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "fixed",
+      "start": "2026-03-30",
+      "end": "2026-05-29"
+     },
+     "conditions": [
+      {
+       "id": "birth",
+       "type": "birthYear",
+       "label": "1991~2007년생이에요",
+       "field": "birthYear",
+       "min": 1991,
+       "max": 2007
+      },
+      {
+       "id": "no-home",
+       "type": "enum",
+       "label": "무주택이에요",
+       "field": "ownsHome",
+       "met": {
+        "no": "집을 갖고 있지 않아요"
+       },
+       "unmet": {
+        "yes": "집을 갖고 있으면 대상이 아니에요"
+       }
+      },
+      {
+       "id": "monthly",
+       "type": "enum",
+       "label": "부모님과 따로 월세로 살아요",
+       "field": "housing",
+       "met": {
+        "monthly": "월세로 살고 있어요"
+       },
+       "unmet": {
+        "jeonse": "전세는 월세 지원 대상이 아니에요",
+        "parents": "부모님과 함께 살면 대상이 아니에요"
+       },
+       "fix": {
+        "planned": "월세 계약을 하고 전입신고를 마치기"
+       }
+      },
+      {
+       "id": "building",
+       "type": "enum",
+       "label": "지원 대상으로 인정되는 집이에요",
+       "field": "building",
+       "met": {
+        "house": "일반 주택이에요"
+       },
+       "unknown": {
+        "officetel": "오피스텔이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "goshiwon": "고시원이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "commercial": "건축물대장에 근린생활시설로 적혀 있으면 인정되지 않을 수 있어요. 신청 전에 담당 기관에 물어보세요",
+        "public": "공공임대 거주자가 신청할 수 있는지 공고에서 확인해야 해요"
+       }
+      },
+      {
+       "id": "own-income",
+       "type": "median",
+       "label": "내 가구 소득이 중위소득 60% 이하예요",
+       "who": "household",
+       "pct": 60,
+       "factor": 0.7,
+       "field": "income"
+      },
+      {
+       "id": "parent-income",
+       "type": "parentIncome",
+       "label": "부모님 포함 가구 소득이 중위소득 100% 이하예요",
+       "field": "parentBand"
+      },
+      {
+       "id": "own-asset",
+       "type": "lte",
+       "label": "내 가구 재산이 1억 2,200만 원 이하예요",
+       "field": "ownAssets",
+       "value": 12200
+      },
+      {
+       "id": "family-asset",
+       "type": "parentAsset",
+       "label": "부모님 포함 가구 재산이 4억 7,000만 원 이하예요",
+       "field": "familyAssets",
+       "value": 47000
+      }
+     ],
+     "benefit": {
+      "calc": "rentCap",
+      "cap": 20,
+      "months": 24,
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "복지로 · 2026년 청년월세 지원 신청 안내",
+       "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html",
+       "kind": "official",
+       "published": "2026-03-20"
+      },
+      {
+       "title": "제주교통복지신문 · 2027 청년월세 확대안",
+       "url": "https://www.jejutwn.com/news/article.html?no=465140",
+       "kind": "press",
+       "published": null
+      }
+     ]
+    },
+    {
+     "id": "2027",
+     "label": "2027년 기준",
+     "basis": "announced",
+     "medianYear": 2027,
+     "ageAt": "2027-03-30",
+     "window": {
+      "kind": "expected",
+      "ref": [
+       {
+        "start": "2026-03-30",
+        "end": "2026-05-29"
+       }
+      ],
+      "text": "2027년 상반기 공고 예정"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 18~34세예요 (군 복무 기간만큼 최대 37세)",
+       "field": "birthYear",
+       "min": 18,
+       "max": 34,
+       "ext": 3
+      },
+      {
+       "id": "no-home",
+       "type": "enum",
+       "label": "무주택이에요",
+       "field": "ownsHome",
+       "met": {
+        "no": "집을 갖고 있지 않아요"
+       },
+       "unmet": {
+        "yes": "집을 갖고 있으면 대상이 아니에요"
+       }
+      },
+      {
+       "id": "monthly",
+       "type": "enum",
+       "label": "부모님과 따로 월세로 살아요",
+       "field": "housing",
+       "met": {
+        "monthly": "월세로 살고 있어요"
+       },
+       "unmet": {
+        "jeonse": "전세는 월세 지원 대상이 아니에요",
+        "parents": "부모님과 함께 살면 대상이 아니에요"
+       },
+       "fix": {
+        "planned": "월세 계약을 하고 전입신고를 마치기"
+       }
+      },
+      {
+       "id": "building",
+       "type": "enum",
+       "label": "지원 대상으로 인정되는 집이에요",
+       "field": "building",
+       "met": {
+        "house": "일반 주택이에요"
+       },
+       "unknown": {
+        "officetel": "오피스텔이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "goshiwon": "고시원이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "commercial": "건축물대장에 근린생활시설로 적혀 있으면 인정되지 않을 수 있어요. 신청 전에 담당 기관에 물어보세요",
+        "public": "공공임대 거주자가 신청할 수 있는지 공고에서 확인해야 해요"
+       }
+      },
+      {
+       "id": "own-income",
+       "type": "median",
+       "label": "내 가구 소득이 중위소득 100% 이하예요",
+       "who": "household",
+       "pct": 100,
+       "factor": 1,
+       "field": "income"
+      },
+      {
+       "id": "parent-income",
+       "type": "parentIncome",
+       "label": "부모님 포함 가구 소득이 중위소득 100% 이하예요",
+       "field": "parentBand"
+      },
+      {
+       "id": "own-asset",
+       "type": "lte",
+       "label": "내 가구 재산이 1억 2,200만 원 이하예요",
+       "field": "ownAssets",
+       "value": 12200
+      },
+      {
+       "id": "family-asset",
+       "type": "parentAsset",
+       "label": "부모님 포함 가구 재산이 4억 7,000만 원 이하예요",
+       "field": "familyAssets",
+       "value": 47000
+      }
+     ],
+     "benefit": {
+      "calc": "rentCap",
+      "cap": 20,
+      "months": 24,
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "삼쩜삼 블로그 · 2027 청년월세 지원(예산 통과 후)",
+       "url": "https://blog.3o3.co.kr/housing-subsidy-youth-rent/",
+       "kind": "secondary",
+       "published": null
+      },
+      {
+       "title": "make2t · 2027년 청년월세 소득기준(국토부 12/14 안내 인용)",
+       "url": "https://www.make2t.kr/2026/12/2027-youth-rent-income-limit.html",
+       "kind": "secondary",
+       "published": null
+      },
+      {
+       "title": "제주교통복지신문 · 2027 청년월세 확대안",
+       "url": "https://www.jejutwn.com/news/article.html?no=465140",
+       "kind": "press",
+       "published": null
+      }
+     ],
+     "note": "예산은 12월 2일에 확정됐지만 세부 공고는 아직이에요. 재산 기준은 2026년 값으로 계산했어요."
+    }
+   ]
+  },
+  {
+   "id": "rent-seoul",
+   "area": "home",
+   "name": "서울시 청년월세지원",
+   "agency": "서울특별시",
+   "short": "서울 청년월세",
+   "one": "서울에 사는 청년의 월세를 1년 동안 지원해요",
+   "applyUrl": "https://housing.seoul.go.kr",
+   "applyAt": "서울주거포털",
+   "contact": "공고문 문의처",
+   "docs": [
+    {
+     "name": "임대차계약서 사본",
+     "how": "계약할 때 받은 계약서를 스캔하거나 사진으로 찍어요",
+     "auto": false
+    },
+    {
+     "name": "월세 이체 내역",
+     "how": "은행 앱에서 이체확인증을 PDF로 받아요",
+     "auto": false
+    },
+    {
+     "name": "가족관계증명서",
+     "how": "전자가족관계등록시스템에서 무료로 떼요",
+     "auto": false
+    }
+   ],
+   "exclusiveWith": [
+    "rent-molit"
+   ],
+   "exclusiveNote": "국토교통부 청년월세와 겹쳐 받을 수 없어요.",
+   "selfChecks": [
+    "임차인 본인이 직접 신청해야 해요",
+    "평생 한 번만 받을 수 있어요"
+   ],
+   "editions": [
+    {
+     "id": "2026",
+     "label": "2026년 기준",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "fixed",
+      "start": "2026-05-06",
+      "end": "2026-05-19"
+     },
+     "conditions": [
+      {
+       "id": "seoul",
+       "type": "region",
+       "label": "주민등록이 서울이에요",
+       "field": "sido",
+       "value": "서울",
+       "fix": "서울로 전입신고하기"
+      },
+      {
+       "id": "birth",
+       "type": "birthYear",
+       "label": "1986~2007년생이에요 (군 복무 시 최대 3년 연장)",
+       "field": "birthYear",
+       "min": 1986,
+       "max": 2007,
+       "ext": 3,
+       "extMode": "step"
+      },
+      {
+       "id": "no-home",
+       "type": "enum",
+       "label": "무주택이에요",
+       "field": "ownsHome",
+       "met": {
+        "no": "집을 갖고 있지 않아요"
+       },
+       "unmet": {
+        "yes": "집을 갖고 있으면 대상이 아니에요"
+       }
+      },
+      {
+       "id": "monthly",
+       "type": "enum",
+       "label": "월세로 살아요",
+       "field": "housing",
+       "met": {
+        "monthly": "월세로 살고 있어요"
+       },
+       "unmet": {
+        "jeonse": "전세는 월세 지원 대상이 아니에요",
+        "parents": "부모님과 함께 살면 대상이 아니에요"
+       },
+       "fix": {
+        "planned": "월세 계약을 하고 전입신고를 마치기"
+       }
+      },
+      {
+       "id": "building",
+       "type": "enum",
+       "label": "지원 대상으로 인정되는 집이에요",
+       "field": "building",
+       "met": {
+        "house": "일반 주택이에요"
+       },
+       "unknown": {
+        "officetel": "오피스텔이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "goshiwon": "고시원이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "commercial": "건축물대장에 근린생활시설로 적혀 있으면 인정되지 않을 수 있어요. 신청 전에 담당 기관에 물어보세요"
+       },
+       "unmet": {
+        "public": "공공임대주택 거주자는 제외돼요"
+       }
+      },
+      {
+       "id": "deposit",
+       "type": "lte",
+       "label": "보증금이 8,000만 원 이하예요",
+       "field": "deposit",
+       "value": 8000
+      },
+      {
+       "id": "rent",
+       "type": "lte",
+       "label": "월세가 60만 원 이하예요 (관리비 제외)",
+       "field": "rent",
+       "value": 60
+      },
+      {
+       "id": "income",
+       "type": "median",
+       "label": "가구 소득이 중위소득 48% 초과 150% 이하예요",
+       "who": "household",
+       "pct": 150,
+       "gt": 48,
+       "factor": 1,
+       "health": true,
+       "field": "income"
+      },
+      {
+       "id": "asset",
+       "type": "lte",
+       "label": "일반재산이 1억 3,000만 원 이하예요",
+       "field": "ownAssets",
+       "value": 13000
+      }
+     ],
+     "benefit": {
+      "calc": "rentCap",
+      "cap": 20,
+      "months": 12,
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "내 손안에 서울 · 2026 서울시 청년월세지원",
+       "url": "https://mediahub.seoul.go.kr/archives/2018004",
+       "kind": "official",
+       "published": "2026-05-04"
+      }
+     ]
+    },
+    {
+     "id": "2027",
+     "label": "2027년 예상",
+     "basis": "lastYear",
+     "medianYear": 2027,
+     "window": {
+      "kind": "expected",
+      "ref": [
+       {
+        "start": "2026-05-06",
+        "end": "2026-05-19"
+       }
+      ],
+      "text": "2026년에는 5월에 2주 동안 받았어요"
+     },
+     "conditions": [
+      {
+       "id": "seoul",
+       "type": "region",
+       "label": "주민등록이 서울이에요",
+       "field": "sido",
+       "value": "서울",
+       "fix": "서울로 전입신고하기"
+      },
+      {
+       "id": "birth",
+       "type": "birthYear",
+       "label": "1987~2008년생이에요 (군 복무 시 최대 3년 연장)",
+       "field": "birthYear",
+       "min": 1987,
+       "max": 2008,
+       "ext": 3,
+       "extMode": "step"
+      },
+      {
+       "id": "no-home",
+       "type": "enum",
+       "label": "무주택이에요",
+       "field": "ownsHome",
+       "met": {
+        "no": "집을 갖고 있지 않아요"
+       },
+       "unmet": {
+        "yes": "집을 갖고 있으면 대상이 아니에요"
+       }
+      },
+      {
+       "id": "monthly",
+       "type": "enum",
+       "label": "월세로 살아요",
+       "field": "housing",
+       "met": {
+        "monthly": "월세로 살고 있어요"
+       },
+       "unmet": {
+        "jeonse": "전세는 월세 지원 대상이 아니에요",
+        "parents": "부모님과 함께 살면 대상이 아니에요"
+       },
+       "fix": {
+        "planned": "월세 계약을 하고 전입신고를 마치기"
+       }
+      },
+      {
+       "id": "building",
+       "type": "enum",
+       "label": "지원 대상으로 인정되는 집이에요",
+       "field": "building",
+       "met": {
+        "house": "일반 주택이에요"
+       },
+       "unknown": {
+        "officetel": "오피스텔이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "goshiwon": "고시원이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "commercial": "건축물대장에 근린생활시설로 적혀 있으면 인정되지 않을 수 있어요. 신청 전에 담당 기관에 물어보세요"
+       },
+       "unmet": {
+        "public": "공공임대주택 거주자는 제외돼요"
+       }
+      },
+      {
+       "id": "deposit",
+       "type": "lte",
+       "label": "보증금이 8,000만 원 이하예요",
+       "field": "deposit",
+       "value": 8000
+      },
+      {
+       "id": "rent",
+       "type": "lte",
+       "label": "월세가 60만 원 이하예요 (관리비 제외)",
+       "field": "rent",
+       "value": 60
+      },
+      {
+       "id": "income",
+       "type": "median",
+       "label": "가구 소득이 중위소득 48% 초과 150% 이하예요",
+       "who": "household",
+       "pct": 150,
+       "gt": 48,
+       "factor": 1,
+       "health": true,
+       "field": "income"
+      },
+      {
+       "id": "asset",
+       "type": "lte",
+       "label": "일반재산이 1억 3,000만 원 이하예요",
+       "field": "ownAssets",
+       "value": 13000
+      }
+     ],
+     "benefit": {
+      "calc": "rentCap",
+      "cap": 20,
+      "months": 12,
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "내 손안에 서울 · 2026 서울시 청년월세지원",
+       "url": "https://mediahub.seoul.go.kr/archives/2018004",
+       "kind": "official",
+       "published": "2026-05-04"
+      }
+     ],
+     "note": "2027년 공고 전이라 2026년 조건에서 출생연도만 한 해 옮겨 계산했어요."
+    }
+   ]
+  },
+  {
+   "id": "moving-seoul",
+   "area": "home",
+   "name": "서울 청년 중개보수·이사비 지원",
+   "agency": "서울특별시",
+   "short": "이사비",
+   "one": "이사하며 낸 중개보수와 이사비를 최대 40만 원 돌려줘요",
+   "applyUrl": "https://youth.seoul.go.kr",
+   "applyAt": "청년몽땅정보통",
+   "contact": "1877-9358",
+   "docs": [
+    {
+     "name": "임대차계약서 사본",
+     "how": "계약할 때 받은 계약서를 스캔하거나 사진으로 찍어요",
+     "auto": false
+    },
+    {
+     "name": "중개보수·이사비 영수증",
+     "how": "현금영수증, 카드전표, 이체 내역 중 하나를 챙겨요",
+     "auto": false
+    },
+    {
+     "name": "통장 사본",
+     "how": "은행 앱에서 통장 사본을 저장해요",
+     "auto": false
+    },
+    {
+     "name": "주민등록등본",
+     "how": "정부24에서 무료로 떼요",
+     "auto": true
+    },
+    {
+     "name": "가족관계증명서",
+     "how": "전자가족관계등록시스템에서 무료로 떼요",
+     "auto": true
+    }
+   ],
+   "exclusiveWith": [],
+   "selfChecks": [
+    "부모님 소유 집을 빌린 경우는 제외돼요",
+    "생계·의료·주거급여를 받으면 제외돼요",
+    "다른 곳에서 같은 지원을 받았다면 제외돼요"
+   ],
+   "editions": [
+    {
+     "id": "2026",
+     "label": "2026년 기준",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "fixed",
+      "start": "2026-08-18",
+      "end": "2026-08-31"
+     },
+     "conditions": [
+      {
+       "id": "seoul",
+       "type": "region",
+       "label": "주민등록이 서울이에요",
+       "field": "sido",
+       "value": "서울",
+       "fix": "서울로 전입신고하기"
+      },
+      {
+       "id": "birth",
+       "type": "birthYear",
+       "label": "1986~2007년생이에요 (군 복무 시 최대 3년 연장)",
+       "field": "birthYear",
+       "min": 1986,
+       "max": 2007,
+       "ext": 3,
+       "extMode": "step"
+      },
+      {
+       "id": "no-home",
+       "type": "enum",
+       "label": "무주택이에요",
+       "field": "ownsHome",
+       "met": {
+        "no": "집을 갖고 있지 않아요"
+       },
+       "unmet": {
+        "yes": "집을 갖고 있으면 대상이 아니에요"
+       }
+      },
+      {
+       "id": "tenant",
+       "type": "enum",
+       "label": "전세나 월세로 살아요",
+       "field": "housing",
+       "met": {
+        "monthly": "월세로 살고 있어요",
+        "jeonse": "전세로 살고 있어요"
+       },
+       "unmet": {
+        "parents": "부모님 집에 살면 대상이 아니에요"
+       },
+       "fix": {
+        "planned": "임대차 계약을 하고 전입신고를 마치기"
+       }
+      },
+      {
+       "id": "moved",
+       "type": "movedSince",
+       "label": "2024년 1월 이후 이사하고 전입신고했어요",
+       "field": "movedAt",
+       "value": "2024-01"
+      },
+      {
+       "id": "deal",
+       "type": "dealAmount",
+       "label": "거래금액(보증금 + 월세×100)이 2억 원 이하예요",
+       "field": "deposit",
+       "value": 20000
+      },
+      {
+       "id": "building",
+       "type": "enum",
+       "label": "지원 대상으로 인정되는 집이에요",
+       "field": "building",
+       "met": {
+        "house": "일반 주택이에요",
+        "public": "제외 대상에 공공임대는 적혀 있지 않아요"
+       },
+       "unknown": {
+        "officetel": "오피스텔이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "goshiwon": "고시원이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "commercial": "건축물대장에 근린생활시설로 적혀 있으면 인정되지 않을 수 있어요. 신청 전에 담당 기관에 물어보세요"
+       }
+      },
+      {
+       "id": "income",
+       "type": "median",
+       "label": "가구 소득이 중위소득 150% 이하예요",
+       "who": "household",
+       "pct": 150,
+       "factor": 1,
+       "health": true,
+       "field": "income"
+      }
+     ],
+     "benefit": {
+      "calc": "fixed",
+      "total": 40,
+      "text": "최대 40만 원 (2026년 상반기 평균 31만 7천 원)",
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "내 손안에 서울 · 중개보수·이사비 하반기 모집",
+       "url": "https://mediahub.seoul.go.kr/archives/2019098",
+       "kind": "official",
+       "published": "2026-08-18"
+      },
+      {
+       "title": "내 손안에 서울 · 중개보수·이사비 상반기 모집",
+       "url": "https://mediahub.seoul.go.kr/archives/2017662",
+       "kind": "official",
+       "published": "2026-04-01"
+      }
+     ]
+    },
+    {
+     "id": "2027",
+     "label": "2027년 예상",
+     "basis": "lastYear",
+     "medianYear": 2027,
+     "window": {
+      "kind": "expected",
+      "ref": [
+       {
+        "start": "2026-04-01",
+        "end": "2026-04-14"
+       },
+       {
+        "start": "2026-08-18",
+        "end": "2026-08-31"
+       }
+      ],
+      "text": "2026년에는 4월과 8월에 2주씩 받았어요"
+     },
+     "conditions": [
+      {
+       "id": "seoul",
+       "type": "region",
+       "label": "주민등록이 서울이에요",
+       "field": "sido",
+       "value": "서울",
+       "fix": "서울로 전입신고하기"
+      },
+      {
+       "id": "birth",
+       "type": "birthYear",
+       "label": "1987~2008년생이에요 (군 복무 시 최대 3년 연장)",
+       "field": "birthYear",
+       "min": 1987,
+       "max": 2008,
+       "ext": 3,
+       "extMode": "step"
+      },
+      {
+       "id": "no-home",
+       "type": "enum",
+       "label": "무주택이에요",
+       "field": "ownsHome",
+       "met": {
+        "no": "집을 갖고 있지 않아요"
+       },
+       "unmet": {
+        "yes": "집을 갖고 있으면 대상이 아니에요"
+       }
+      },
+      {
+       "id": "tenant",
+       "type": "enum",
+       "label": "전세나 월세로 살아요",
+       "field": "housing",
+       "met": {
+        "monthly": "월세로 살고 있어요",
+        "jeonse": "전세로 살고 있어요"
+       },
+       "unmet": {
+        "parents": "부모님 집에 살면 대상이 아니에요"
+       },
+       "fix": {
+        "planned": "임대차 계약을 하고 전입신고를 마치기"
+       }
+      },
+      {
+       "id": "moved",
+       "type": "movedSince",
+       "label": "2024년 1월 이후 이사하고 전입신고했어요",
+       "field": "movedAt",
+       "value": "2024-01"
+      },
+      {
+       "id": "deal",
+       "type": "dealAmount",
+       "label": "거래금액(보증금 + 월세×100)이 2억 원 이하예요",
+       "field": "deposit",
+       "value": 20000
+      },
+      {
+       "id": "building",
+       "type": "enum",
+       "label": "지원 대상으로 인정되는 집이에요",
+       "field": "building",
+       "met": {
+        "house": "일반 주택이에요",
+        "public": "제외 대상에 공공임대는 적혀 있지 않아요"
+       },
+       "unknown": {
+        "officetel": "오피스텔이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "goshiwon": "고시원이 대상 주택에 포함되는지 공고에서 확인해야 해요",
+        "commercial": "건축물대장에 근린생활시설로 적혀 있으면 인정되지 않을 수 있어요. 신청 전에 담당 기관에 물어보세요"
+       }
+      },
+      {
+       "id": "income",
+       "type": "median",
+       "label": "가구 소득이 중위소득 150% 이하예요",
+       "who": "household",
+       "pct": 150,
+       "factor": 1,
+       "health": true,
+       "field": "income"
+      }
+     ],
+     "benefit": {
+      "calc": "fixed",
+      "total": 40,
+      "text": "최대 40만 원 (2026년 상반기 평균 31만 7천 원)",
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "내 손안에 서울 · 중개보수·이사비 하반기 모집",
+       "url": "https://mediahub.seoul.go.kr/archives/2019098",
+       "kind": "official",
+       "published": "2026-08-18"
+      },
+      {
+       "title": "내 손안에 서울 · 중개보수·이사비 상반기 모집",
+       "url": "https://mediahub.seoul.go.kr/archives/2017662",
+       "kind": "official",
+       "published": "2026-04-01"
+      }
+     ],
+     "note": "2027년 공고 전이라 2026년 조건에서 출생연도만 한 해 옮겨 계산했어요. 이사 날짜 기준은 바뀔 수 있어요."
+    }
+   ]
+  },
+  {
+   "id": "rent-tax",
+   "area": "home",
+   "name": "월세 세액공제",
+   "agency": "국세청",
+   "short": "월세 세액공제",
+   "one": "1년 동안 낸 월세의 15~17%를 세금에서 빼 줘요",
+   "applyUrl": "https://www.hometax.go.kr",
+   "applyAt": "회사 연말정산 또는 홈택스",
+   "contact": "126",
+   "docs": [
+    {
+     "name": "임대차계약서 사본",
+     "how": "계약할 때 받은 계약서를 스캔하거나 사진으로 찍어요",
+     "auto": false
+    },
+    {
+     "name": "월세 이체 내역",
+     "how": "은행 앱에서 이체확인증을 PDF로 받아요",
+     "auto": false
+    },
+    {
+     "name": "주민등록등본",
+     "how": "정부24에서 무료로 떼요",
+     "auto": false
+    }
+   ],
+   "exclusiveWith": [],
+   "selfChecks": [
+    "실제로 낸 세금보다 많이 돌려받을 수는 없어요",
+    "전용 85㎡ 이하이거나 기준시가 4억 원 이하인 집이어야 해요",
+    "연말정산을 놓쳐도 5월 종합소득세 신고나 5년 안 경정청구로 받을 수 있어요"
+   ],
+   "editions": [
+    {
+     "id": "2026",
+     "label": "2026년에 낸 월세",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "expected",
+      "ref": [
+       {
+        "start": "2026-01-15",
+        "end": "2026-02-28"
+       }
+      ],
+      "text": "회사 연말정산 때 (보통 1~2월)"
+     },
+     "conditions": [
+      {
+       "id": "no-home",
+       "type": "enum",
+       "label": "무주택이에요",
+       "field": "ownsHome",
+       "met": {
+        "no": "집을 갖고 있지 않아요"
+       },
+       "unmet": {
+        "yes": "집을 갖고 있으면 대상이 아니에요"
+       }
+      },
+      {
+       "id": "monthly",
+       "type": "enum",
+       "label": "월세로 살아요",
+       "field": "housing",
+       "met": {
+        "monthly": "월세로 살고 있어요"
+       },
+       "unmet": {
+        "jeonse": "전세는 월세 지원 대상이 아니에요",
+        "parents": "부모님과 함께 살면 대상이 아니에요"
+       },
+       "fix": {
+        "planned": "월세 계약을 하고 전입신고를 마치기"
+       }
+      },
+      {
+       "id": "registered",
+       "type": "enum",
+       "label": "계약한 집에 전입신고했어요",
+       "field": "registered",
+       "met": {
+        "yes": "전입신고를 마쳤어요"
+       },
+       "fix": {
+        "no": "계약한 집으로 전입신고하기"
+       }
+      },
+      {
+       "id": "building",
+       "type": "enum",
+       "label": "공제되는 집이에요",
+       "field": "building",
+       "met": {
+        "house": "일반 주택이에요",
+        "officetel": "주거용 오피스텔도 공제돼요",
+        "goshiwon": "고시원도 공제돼요",
+        "public": "임대주택도 월세를 내면 공제돼요"
+       },
+       "unknown": {
+        "commercial": "건축물대장에 근린생활시설로 적혀 있으면 공제되지 않을 수 있어요. 국세상담센터(126)에 물어보세요"
+       }
+      },
+      {
+       "id": "salary",
+       "type": "annual",
+       "label": "올해 총급여가 8,000만 원 이하예요",
+       "field": "income",
+       "max": 8000,
+       "needIncome": true
+      },
+      {
+       "id": "paid",
+       "type": "paidIn",
+       "label": "2026년에 월세를 냈어요",
+       "field": "movedAt",
+       "year": 2026
+      }
+     ],
+     "benefit": {
+      "calc": "rentTax",
+      "year": 2026,
+      "cap": 1000,
+      "count": false
+     },
+     "sources": [
+      {
+       "title": "복지로 · 월세 세액공제(2026년 세제개편안)",
+       "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1310205_1118.html",
+       "kind": "official",
+       "published": null
+      },
+      {
+       "title": "폭스CG · 월세 세액공제 연말정산 체크리스트",
+       "url": "https://foxcg.com/monthly-rent-tax-credit/",
+       "kind": "secondary",
+       "published": null
+      }
+     ]
+    },
+    {
+     "id": "2027",
+     "label": "2027년에 낼 월세",
+     "basis": "announced",
+     "medianYear": 2027,
+     "window": {
+      "kind": "later",
+      "text": "2028년 초 연말정산 때"
+     },
+     "conditions": [
+      {
+       "id": "no-home",
+       "type": "enum",
+       "label": "무주택이에요",
+       "field": "ownsHome",
+       "met": {
+        "no": "집을 갖고 있지 않아요"
+       },
+       "unmet": {
+        "yes": "집을 갖고 있으면 대상이 아니에요"
+       }
+      },
+      {
+       "id": "monthly",
+       "type": "enum",
+       "label": "월세로 살아요",
+       "field": "housing",
+       "met": {
+        "monthly": "월세로 살고 있어요"
+       },
+       "unmet": {
+        "jeonse": "전세는 월세 지원 대상이 아니에요",
+        "parents": "부모님과 함께 살면 대상이 아니에요"
+       },
+       "fix": {
+        "planned": "월세 계약을 하고 전입신고를 마치기"
+       }
+      },
+      {
+       "id": "registered",
+       "type": "enum",
+       "label": "계약한 집에 전입신고했어요",
+       "field": "registered",
+       "met": {
+        "yes": "전입신고를 마쳤어요"
+       },
+       "fix": {
+        "no": "계약한 집으로 전입신고하기"
+       }
+      },
+      {
+       "id": "building",
+       "type": "enum",
+       "label": "공제되는 집이에요",
+       "field": "building",
+       "met": {
+        "house": "일반 주택이에요",
+        "officetel": "주거용 오피스텔도 공제돼요",
+        "goshiwon": "고시원도 공제돼요",
+        "public": "임대주택도 월세를 내면 공제돼요"
+       },
+       "unknown": {
+        "commercial": "건축물대장에 근린생활시설로 적혀 있으면 공제되지 않을 수 있어요. 국세상담센터(126)에 물어보세요"
+       }
+      },
+      {
+       "id": "salary",
+       "type": "annual",
+       "label": "총급여가 8,000만 원 이하예요",
+       "field": "income",
+       "max": 8000,
+       "needIncome": true
+      }
+     ],
+     "benefit": {
+      "calc": "rentTax",
+      "year": 2027,
+      "cap": 1200,
+      "count": false
+     },
+     "sources": [
+      {
+       "title": "택스메디센터 · 2027년 월세 공제 한도 의결안",
+       "url": "https://guide.taxmedicenter.com/monthly-rent-tax-credit-limit/",
+       "kind": "secondary",
+       "published": null
+      },
+      {
+       "title": "복지로 · 월세 세액공제(2026년 세제개편안)",
+       "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1310205_1118.html",
+       "kind": "official",
+       "published": null
+      }
+     ],
+     "note": "2027년 한도는 자료마다 1,200만 원과 1,400만 원으로 달라요. 적은 쪽으로 계산했어요."
+    }
+   ]
+  },
+  {
+   "id": "kua1",
+   "area": "job",
+   "name": "국민취업지원제도 1유형 (청년)",
+   "agency": "고용노동부",
+   "short": "구직촉진수당",
+   "one": "구직하는 동안 매달 수당과 취업 상담을 받아요",
+   "applyUrl": "https://www.work24.go.kr",
+   "applyAt": "고용24 또는 고용센터",
+   "contact": "1350",
+   "docsNote": "고용24 신청 화면에서 필요한 서류를 다시 확인하세요.",
+   "docs": [
+    {
+     "name": "취업지원 신청서",
+     "how": "고용24 신청 화면에서 작성해요",
+     "auto": false
+    },
+    {
+     "name": "개인정보 이용 동의서",
+     "how": "신청 화면에서 가구원까지 동의해요",
+     "auto": false
+    },
+    {
+     "name": "가구·소득 증빙",
+     "how": "전산으로 확인되지 않을 때만 내요",
+     "auto": false
+    }
+   ],
+   "exclusiveWith": [
+    "seoul-allowance",
+    "first-job"
+   ],
+   "exclusiveNote": "서울 청년수당, 청년 첫취업지원제도와는 하나만 고르는 것으로 보고 계산했어요.",
+   "selfChecks": [
+    "예산에 따라 요건을 갖춰도 선발되지 않을 수 있어요",
+    "매달 구직활동을 해야 수당이 나와요"
+   ],
+   "editions": [
+    {
+     "id": "2026",
+     "label": "2026년 기준",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "always",
+      "start": "2026-01-01",
+      "end": "2026-12-31"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 15~34세예요 (군 복무 기간만큼 최대 37세)",
+       "field": "birthYear",
+       "min": 15,
+       "max": 34,
+       "ext": 3
+      },
+      {
+       "id": "work",
+       "type": "enum",
+       "label": "구직 중이에요",
+       "field": "work",
+       "met": {
+        "none": "일하고 있지 않아요"
+       },
+       "unmet": {
+        "full": "일하고 있으면 대상이 아니에요"
+       },
+       "unknown": {
+        "part": "짧은 시간 근무는 소득과 근로시간을 고용센터가 확인해요"
+       }
+      },
+      {
+       "id": "school",
+       "type": "enum",
+       "label": "학교를 마쳤어요",
+       "field": "school",
+       "met": {
+        "graduated": "학교를 마쳤어요"
+       },
+       "unknown": {
+        "enrolled": "재학생은 원칙적으로 제외돼요. 마지막 학기처럼 예외가 되는지 확인해야 해요",
+        "leave": "휴학생이 참여할 수 있는지 고용센터에 확인해야 해요"
+       }
+      },
+      {
+       "id": "household",
+       "type": "median",
+       "label": "가구 소득이 중위소득 120% 이하예요",
+       "who": "household",
+       "pct": 120,
+       "factor": 1,
+       "field": "income"
+      },
+      {
+       "id": "own",
+       "type": "median",
+       "label": "내 소득이 1인 가구 중위소득 60% 이하예요",
+       "who": "own",
+       "pct": 60,
+       "factor": 1,
+       "field": "income"
+      },
+      {
+       "id": "asset",
+       "type": "lte",
+       "label": "가구 재산이 5억 원 이하예요",
+       "field": "ownAssets",
+       "value": 50000
+      }
+     ],
+     "benefit": {
+      "calc": "fixed",
+      "total": 360,
+      "text": "월 60만 원씩 6개월, 2027년 1월부터 월 65만 원",
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "고용24 · 국민취업지원제도 안내",
+       "url": "https://m.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do",
+       "kind": "official",
+       "published": null
+      },
+      {
+       "title": "인포헌터 · 1유형 본인 소득 기준",
+       "url": "https://theinfohunter.com/?p=1694",
+       "kind": "secondary",
+       "published": null
+      },
+      {
+       "title": "헤럴드경제 · 2027 구직촉진수당 65만 원, 첫취업지원제도",
+       "url": "https://biz.heraldcorp.com/article/10972453",
+       "kind": "press",
+       "published": "2026-12-17"
+      }
+     ]
+    },
+    {
+     "id": "2027",
+     "label": "2027년 기준",
+     "basis": "announced",
+     "medianYear": 2027,
+     "ageAt": "2027-01-01",
+     "window": {
+      "kind": "always",
+      "start": "2027-01-01"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 15~34세예요 (군 복무 기간만큼 최대 37세)",
+       "field": "birthYear",
+       "min": 15,
+       "max": 34,
+       "ext": 3
+      },
+      {
+       "id": "work",
+       "type": "enum",
+       "label": "구직 중이에요",
+       "field": "work",
+       "met": {
+        "none": "일하고 있지 않아요"
+       },
+       "unmet": {
+        "full": "일하고 있으면 대상이 아니에요"
+       },
+       "unknown": {
+        "part": "짧은 시간 근무는 소득과 근로시간을 고용센터가 확인해요"
+       }
+      },
+      {
+       "id": "school",
+       "type": "enum",
+       "label": "학교를 마쳤어요",
+       "field": "school",
+       "met": {
+        "graduated": "학교를 마쳤어요"
+       },
+       "unknown": {
+        "enrolled": "재학생은 원칙적으로 제외돼요. 마지막 학기처럼 예외가 되는지 확인해야 해요",
+        "leave": "휴학생이 참여할 수 있는지 고용센터에 확인해야 해요"
+       }
+      },
+      {
+       "id": "household",
+       "type": "median",
+       "label": "가구 소득이 중위소득 120% 이하예요",
+       "who": "household",
+       "pct": 120,
+       "factor": 1,
+       "field": "income"
+      },
+      {
+       "id": "own",
+       "type": "median",
+       "label": "내 소득이 1인 가구 중위소득 60% 이하예요",
+       "who": "own",
+       "pct": 60,
+       "factor": 1,
+       "field": "income"
+      },
+      {
+       "id": "asset",
+       "type": "lte",
+       "label": "가구 재산이 5억 원 이하예요",
+       "field": "ownAssets",
+       "value": 50000
+      }
+     ],
+     "benefit": {
+      "calc": "fixed",
+      "total": 390,
+      "text": "월 65만 원씩 6개월",
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "헤럴드경제 · 2027 구직촉진수당 65만 원, 첫취업지원제도",
+       "url": "https://biz.heraldcorp.com/article/10972453",
+       "kind": "press",
+       "published": "2026-12-17"
+      },
+      {
+       "title": "고용24 · 국민취업지원제도 안내",
+       "url": "https://m.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do",
+       "kind": "official",
+       "published": null
+      },
+      {
+       "title": "인포헌터 · 1유형 본인 소득 기준",
+       "url": "https://theinfohunter.com/?p=1694",
+       "kind": "secondary",
+       "published": null
+      }
+     ],
+     "note": "수당 인상은 의결됐고, 나이·소득·재산 기준은 2026년 요건이 이어진다고 보고 계산했어요."
+    }
+   ]
+  },
+  {
+   "id": "first-job",
+   "area": "job",
+   "name": "청년 첫취업지원제도",
+   "agency": "고용노동부",
+   "short": "첫취업지원",
+   "one": "취업한 적 없는 청년에게 매달 65만 원과 상담을 지원해요",
+   "applyUrl": "https://www.work24.go.kr",
+   "applyAt": "고용24 (공고 후)",
+   "contact": "1350",
+   "docs": [
+    {
+     "name": "구비 서류",
+     "how": "2027년 시행 공고에서 확인해야 해요",
+     "auto": false
+    }
+   ],
+   "exclusiveWith": [
+    "kua1",
+    "seoul-allowance"
+   ],
+   "exclusiveNote": "국민취업지원제도, 서울 청년수당과는 하나만 고르는 것으로 보고 계산했어요.",
+   "selfChecks": [
+    "단기 알바가 취업 경험으로 잡히는지는 아직 발표되지 않았어요"
+   ],
+   "editions": [
+    {
+     "id": "2027",
+     "label": "2027년 기준",
+     "basis": "announced",
+     "medianYear": 2027,
+     "ageAt": "2027-01-01",
+     "window": {
+      "kind": "expected",
+      "ref": [
+       {
+        "start": "2026-01-01",
+        "end": "2026-12-31"
+       }
+      ],
+      "text": "2027년 신설, 접수 방법 발표 전"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 15~34세예요",
+       "field": "birthYear",
+       "min": 15,
+       "max": 34,
+       "ext": 3,
+       "extMode": "unsure"
+      },
+      {
+       "id": "first",
+       "type": "enum",
+       "label": "취업한 적이 없어요",
+       "field": "everWorked",
+       "met": {
+        "no": "취업 경험이 없어요"
+       },
+       "unknown": {
+        "yes": "취업 경험이 있으면 국민취업지원제도로 안내될 수 있어요"
+       }
+      },
+      {
+       "id": "work",
+       "type": "enum",
+       "label": "구직 중이에요",
+       "field": "work",
+       "met": {
+        "none": "일하고 있지 않아요"
+       },
+       "unmet": {
+        "full": "일하고 있으면 대상이 아니에요"
+       },
+       "unknown": {
+        "part": "짧은 시간 근무 기준은 아직 발표되지 않았어요"
+       }
+      },
+      {
+       "id": "school",
+       "type": "enum",
+       "label": "학교를 마쳤어요",
+       "field": "school",
+       "met": {
+        "graduated": "학교를 마쳤어요"
+       },
+       "unknown": {
+        "enrolled": "재학생 기준은 아직 발표되지 않았어요",
+        "leave": "휴학생 기준은 아직 발표되지 않았어요"
+       }
+      },
+      {
+       "id": "household",
+       "type": "median",
+       "label": "가구 소득이 중위소득 120% 이하예요 (수당 기준)",
+       "who": "household",
+       "pct": 120,
+       "factor": 1,
+       "field": "income"
+      },
+      {
+       "id": "asset",
+       "type": "lte",
+       "label": "가구 재산이 5억 원 이하예요 (수당 기준)",
+       "field": "ownAssets",
+       "value": 50000
+      }
+     ],
+     "benefit": {
+      "calc": "fixed",
+      "total": 390,
+      "text": "월 65만 원씩 최대 6개월",
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "헤럴드경제 · 2027 구직촉진수당 65만 원, 첫취업지원제도",
+       "url": "https://biz.heraldcorp.com/article/10972453",
+       "kind": "press",
+       "published": "2026-12-17"
+      },
+      {
+       "title": "아주경제 · 2027 예산안 청년 첫 취업지원제도",
+       "url": "https://www.ajunews.com/view/20260901112005661",
+       "kind": "press",
+       "published": "2026-09-01"
+      }
+     ],
+     "note": "연령·소득·재산 기준은 예산안 보도 내용이라 시행 공고에서 바뀔 수 있어요."
+    }
+   ]
+  },
+  {
+   "id": "seoul-allowance",
+   "area": "job",
+   "name": "서울 청년수당",
+   "agency": "서울특별시",
+   "short": "서울 청년수당",
+   "one": "졸업하고 구직 중인 서울 청년에게 매달 50만 원을 줘요",
+   "applyUrl": "https://youth.seoul.go.kr",
+   "applyAt": "청년몽땅정보통",
+   "contact": "1566-3344",
+   "docs": [
+    {
+     "name": "졸업(수료)증명서",
+     "how": "학교 증명서 발급 사이트나 정부24에서 떼요",
+     "auto": false
+    },
+    {
+     "name": "근로계약서",
+     "how": "짧은 시간 일하는 중이라면 필요해요",
+     "auto": false
+    }
+   ],
+   "exclusiveWith": [
+    "kua1",
+    "first-job"
+   ],
+   "exclusiveNote": "국민취업지원제도 1유형 참여자는 제한될 수 있어 하나만 고르는 것으로 계산했어요.",
+   "selfChecks": [
+    "기초생활수급자와 차상위계층은 제외돼요",
+    "평생 한 번만 받을 수 있어요",
+    "실업급여를 받는 중이면 제한될 수 있어요"
+   ],
+   "editions": [
+    {
+     "id": "2027",
+     "label": "2027년 예상",
+     "basis": "lastYear",
+     "medianYear": 2027,
+     "ageAt": "2027-03-06",
+     "window": {
+      "kind": "expected",
+      "ref": [
+       {
+        "start": "2026-03-06",
+        "end": "2026-03-13"
+       },
+       {
+        "start": "2026-05-27",
+        "end": "2026-05-29"
+       }
+      ],
+      "text": "2026년에는 3월에 8일, 5월에 3일 동안 받았어요"
+     },
+     "conditions": [
+      {
+       "id": "seoul",
+       "type": "region",
+       "label": "주민등록이 서울이에요",
+       "field": "sido",
+       "value": "서울",
+       "fix": "서울로 전입신고하기"
+      },
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 19~34세예요 (군 복무 시 최대 37세)",
+       "field": "birthYear",
+       "min": 19,
+       "max": 34,
+       "ext": 3,
+       "extMode": "step"
+      },
+      {
+       "id": "school",
+       "type": "enum",
+       "label": "최종 학력을 마쳤어요",
+       "field": "school",
+       "met": {
+        "graduated": "학교를 마쳤어요"
+       },
+       "unmet": {
+        "enrolled": "재학생은 신청할 수 없어요",
+        "leave": "휴학생은 신청할 수 없어요"
+       }
+      },
+      {
+       "id": "work",
+       "type": "enum",
+       "label": "미취업이거나 단기 근로 중이에요",
+       "field": "work",
+       "met": {
+        "none": "일하고 있지 않아요",
+        "part": "주 30시간 이하 근무는 신청할 수 있어요"
+       },
+       "unmet": {
+        "full": "주 30시간 넘게 일하면 대상이 아니에요"
+       }
+      },
+      {
+       "id": "income",
+       "type": "median",
+       "label": "가구 소득이 중위소득 150% 이하예요",
+       "who": "household",
+       "pct": 150,
+       "factor": 1,
+       "health": true,
+       "field": "income"
+      }
+     ],
+     "benefit": {
+      "calc": "fixed",
+      "total": 300,
+      "text": "월 50만 원씩 최대 6개월",
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "내 손안에 서울 · 청년수당 추가 모집",
+       "url": "https://mediahub.seoul.go.kr/archives/2018273",
+       "kind": "official",
+       "published": null
+      },
+      {
+       "title": "내 손안에 서울 · 2026 서울 청년수당 2만 명 모집",
+       "url": "https://mediahub.seoul.go.kr/archives/2017342",
+       "kind": "official",
+       "published": null
+      },
+      {
+       "title": "위기브 · 청년수당 참여 제한 안내",
+       "url": "https://www.wegive.co.kr/wezine/detail/1548",
+       "kind": "secondary",
+       "published": "2026-03-11"
+      }
+     ],
+     "note": "2027년 공고 전이라 2026년 조건으로 계산했어요."
+    }
+   ]
+  },
+  {
+   "id": "work-exp",
+   "area": "career",
+   "name": "미래내일 일경험 (인턴형)",
+   "agency": "고용노동부",
+   "short": "일경험 인턴",
+   "one": "기업에서 두세 달 일하며 참여수당을 받아요",
+   "applyUrl": "https://yw.work24.go.kr",
+   "applyAt": "청년일경험포털",
+   "contact": "1350",
+   "docs": [
+    {
+     "name": "참여 신청서와 자기소개서",
+     "how": "청년일경험포털에서 작성해요",
+     "auto": false
+    },
+    {
+     "name": "미취업 확인 자료",
+     "how": "고용보험 이력을 전산으로 확인해요",
+     "auto": true
+    }
+   ],
+   "exclusiveWith": [],
+   "selfChecks": [
+    "재학생 참여나 최근 교육 이력 제한은 공고마다 달라요",
+    "최종 선발은 기업이 해요"
+   ],
+   "editions": [
+    {
+     "id": "now",
+     "label": "2026년 공고 기준",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "rolling",
+      "text": "공고마다 모집해요. 2026년에는 3월부터 본격 모집했어요"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 15~34세예요 (군 복무 기간만큼 최대 39세)",
+       "field": "birthYear",
+       "min": 15,
+       "max": 34,
+       "ext": 5
+      },
+      {
+       "id": "not-working",
+       "type": "enum",
+       "label": "미취업 상태예요",
+       "field": "work",
+       "met": {
+        "none": "일하고 있지 않아요",
+        "part": "주 30시간 미만 근무는 미취업으로 인정돼요"
+       },
+       "unmet": {
+        "full": "주 30시간 이상 일하면 대상이 아니에요"
+       }
+      }
+     ],
+     "benefit": {
+      "calc": "fixed",
+      "total": 375,
+      "text": "주 37만 5천 원, 10주면 375만 원 (공고 사례)",
+      "count": false
+     },
+     "sources": [
+      {
+       "title": "고용24 · 청년 일경험 지원",
+       "url": "https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000324",
+       "kind": "official",
+       "published": "2026-07-03"
+      },
+      {
+       "title": "더팀스 · 미래내일 일경험 인턴형 3차 모집",
+       "url": "https://www.theteams.kr/activities/page/337963/le",
+       "kind": "press",
+       "published": null
+      },
+      {
+       "title": "슈퍼루키 · 인턴형 모집(주 37.5만 원 사례)",
+       "url": "https://www.superookie.com/activities/69e5d61749d7420d400cf6be",
+       "kind": "press",
+       "published": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "social-exp",
+   "area": "career",
+   "name": "사회적가치형 청년 일경험",
+   "agency": "고용노동부",
+   "short": "사회적가치 일경험",
+   "one": "사회적기업에서 석 달 이내로 일하고 월 170만 원을 받아요",
+   "applyUrl": "https://yw.work24.go.kr",
+   "applyAt": "청년일경험포털",
+   "contact": "1350",
+   "docs": [
+    {
+     "name": "참여 신청서와 자기소개서",
+     "how": "청년일경험포털에서 작성해요",
+     "auto": false
+    },
+    {
+     "name": "미취업 확인 자료",
+     "how": "고용보험 이력을 전산으로 확인해요",
+     "auto": true
+    }
+   ],
+   "exclusiveWith": [],
+   "selfChecks": [
+    "최종 선발은 기업이 해요"
+   ],
+   "editions": [
+    {
+     "id": "now",
+     "label": "2026년 공고 기준",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "rolling",
+      "text": "모집 회차마다 신청해요"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 15~34세예요",
+       "field": "birthYear",
+       "min": 15,
+       "max": 34,
+       "ext": 5,
+       "extMode": "unsure"
+      },
+      {
+       "id": "not-working",
+       "type": "enum",
+       "label": "미취업 상태예요",
+       "field": "work",
+       "met": {
+        "none": "일하고 있지 않아요"
+       },
+       "unmet": {
+        "full": "주 30시간 이상 일하면 대상이 아니에요"
+       },
+       "unknown": {
+        "part": "짧은 시간 근무가 미취업으로 인정되는지 공고에서 확인해야 해요"
+       }
+      }
+     ],
+     "benefit": {
+      "calc": "fixed",
+      "total": 510,
+      "text": "월 170만 원, 최대 3개월",
+      "count": false
+     },
+     "sources": [
+      {
+       "title": "고용24 · 청년 일경험 지원",
+       "url": "https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000324",
+       "kind": "official",
+       "published": "2026-07-03"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "learn-card",
+   "area": "career",
+   "name": "국민내일배움카드",
+   "agency": "고용노동부",
+   "short": "내일배움카드",
+   "one": "직업훈련비를 5년 동안 300만~500만 원까지 지원해요",
+   "applyUrl": "https://www.work24.go.kr",
+   "applyAt": "고용24",
+   "contact": "1350",
+   "docs": [
+    {
+     "name": "온라인 신청서",
+     "how": "고용24에서 바로 작성해요",
+     "auto": false
+    }
+   ],
+   "exclusiveWith": [],
+   "selfChecks": [
+    "공무원과 사립학교 교직원은 제외돼요",
+    "다른 기관에서 훈련비를 받고 있으면 제외돼요",
+    "과정에 따라 훈련비 일부를 직접 내야 해요"
+   ],
+   "editions": [
+    {
+     "id": "now",
+     "label": "2026년 기준",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "always",
+      "start": "2026-01-01"
+     },
+     "conditions": [
+      {
+       "id": "school",
+       "type": "enum",
+       "label": "졸업했거나 졸업까지 2년이 안 남았어요",
+       "field": "school",
+       "met": {
+        "graduated": "학교를 마쳤어요"
+       },
+       "unknown": {
+        "enrolled": "졸업까지 2년 이상 남았으면 제외돼요. 남은 학기를 확인하세요",
+        "leave": "휴학생은 고용센터가 개별로 확인해요"
+       }
+      },
+      {
+       "id": "bigco",
+       "type": "bigco",
+       "label": "대규모기업의 월급 300만 원 이상 재직자가 아니에요",
+       "field": "work"
+      }
+     ],
+     "benefit": {
+      "calc": "fixed",
+      "total": 300,
+      "text": "훈련비 300만 원, 조건에 따라 최대 500만 원",
+      "count": false
+     },
+     "sources": [
+      {
+       "title": "고용24 · 국민내일배움카드 발급 안내",
+       "url": "https://m.work24.go.kr/hr/h/a/1100/selectIssuGudn.do",
+       "kind": "official",
+       "published": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kpass",
+   "area": "money",
+   "name": "모두의 카드 (K-패스)",
+   "agency": "국토교통부",
+   "short": "모두의 카드",
+   "one": "한 달에 15번 이상 대중교통을 타면 일부를 돌려줘요",
+   "applyUrl": "https://korea-pass.kr",
+   "applyAt": "K-패스 앱과 카드사",
+   "contact": "공식 앱 문의",
+   "docs": [
+    {
+     "name": "K-패스 카드",
+     "how": "카드사에서 발급받고 K-패스 앱에 등록해요",
+     "auto": false
+    }
+   ],
+   "exclusiveWith": [],
+   "selfChecks": [
+    "카드를 K-패스 앱에 등록해야 환급돼요",
+    "환급 방식 세 가지 중 유리한 쪽이 자동으로 적용돼요"
+   ],
+   "editions": [
+    {
+     "id": "now",
+     "label": "2026년 기준",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "always",
+      "start": "2026-01-01"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 19~34세 청년 유형이에요",
+       "field": "birthYear",
+       "min": 19,
+       "max": 34
+      },
+      {
+       "id": "trips",
+       "type": "enum",
+       "label": "한 달에 15번 이상 타요",
+       "field": "trips15",
+       "met": {
+        "yes": "15번 이상 타요"
+       },
+       "unmet": {
+        "no": "15번보다 적게 타면 환급되지 않아요"
+       }
+      }
+     ],
+     "benefit": {
+      "calc": "kpass",
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "정책브리핑 · 모두의 카드 기준 금액",
+       "url": "https://m.korea.kr/multi/visualNewsView.do?newsId=148958934",
+       "kind": "official",
+       "published": null
+      },
+      {
+       "title": "브레인디톡스 · K패스 환급 기준(한시 상향 종료 정리)",
+       "url": "https://braindetox.kr/posts/kpass_refund_rules_how_to_apply.html",
+       "kind": "secondary",
+       "published": null
+      }
+     ],
+     "note": "2026년 4~9월에 있던 기준 금액 인하는 끝난 것으로 보고 평소 기준으로 계산했어요."
+    }
+   ]
+  },
+  {
+   "id": "future-saving",
+   "area": "money",
+   "name": "청년미래적금",
+   "agency": "금융위원회",
+   "short": "청년미래적금",
+   "one": "월 50만 원까지 저축하면 정부가 6~15%를 보태 줘요",
+   "applyUrl": "https://www.kinfa.or.kr",
+   "applyAt": "취급 은행 앱",
+   "contact": "1397",
+   "docs": [
+    {
+     "name": "가구원 동의",
+     "how": "2026년에는 가구 소득 확인에 가구원 동의가 필요했어요",
+     "auto": false
+    }
+   ],
+   "exclusiveWith": [],
+   "selfChecks": [
+    "최근 3년 안에 금융소득종합과세 대상이었으면 제외돼요",
+    "3년을 채워야 혜택을 다 받아요"
+   ],
+   "editions": [
+    {
+     "id": "2026",
+     "label": "2026년 기준",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "fixed",
+      "start": "2026-10-07",
+      "end": "2026-10-16"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 19~34세예요 (군 복무 기간만큼 최대 40세)",
+       "field": "birthYear",
+       "min": 19,
+       "max": 34,
+       "ext": 6
+      },
+      {
+       "id": "salary",
+       "type": "annual",
+       "label": "총급여가 7,500만 원 이하예요",
+       "field": "income",
+       "max": 7500,
+       "zeroUnknown": "소득이 없는 청년도 가입할 수 있었는지는 확인하지 못했어요"
+      },
+      {
+       "id": "household",
+       "type": "median",
+       "label": "가구 소득이 중위소득 200% 이하예요",
+       "who": "household",
+       "pct": 200,
+       "factor": 1,
+       "field": "income"
+      }
+     ],
+     "benefit": {
+      "calc": "saving",
+      "rate": 6,
+      "best": 12,
+      "count": false
+     },
+     "sources": [
+      {
+       "title": "글래스월렛 · 청년미래적금 가입 조건(12/8 기준)",
+       "url": "https://glasswallet.com/calculate/youth-future-savings/eligibility",
+       "kind": "secondary",
+       "published": null
+      },
+      {
+       "title": "아주경제 · 청년미래적금 2차 결과와 3차 계획",
+       "url": "https://www.ajunews.com/view/20261204094416920",
+       "kind": "press",
+       "published": "2026-12-04"
+      }
+     ]
+    },
+    {
+     "id": "2027",
+     "label": "2027년 기준",
+     "basis": "announced",
+     "medianYear": 2027,
+     "ageAt": "2027-02-01",
+     "window": {
+      "kind": "expected",
+      "ref": [
+       {
+        "start": "2026-01-01",
+        "end": "2026-03-31"
+       }
+      ],
+      "text": "2027년 1분기 3차 모집 예정"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 19~34세예요 (군 복무 기간만큼 최대 40세)",
+       "field": "birthYear",
+       "min": 19,
+       "max": 34,
+       "ext": 6
+      }
+     ],
+     "benefit": {
+      "calc": "saving",
+      "rate": 6,
+      "best": 15,
+      "count": false
+     },
+     "sources": [
+      {
+       "title": "아주경제 · 청년미래적금 2차 결과와 3차 계획",
+       "url": "https://www.ajunews.com/view/20261204094416920",
+       "kind": "press",
+       "published": "2026-12-04"
+      },
+      {
+       "title": "경남연합일보 · 청년미래적금 소득 요건 폐지",
+       "url": "https://www.gnynews.co.kr/news/articleView.html?idxno=474095",
+       "kind": "press",
+       "published": null
+      },
+      {
+       "title": "글래스월렛 · 청년미래적금 가입 조건(12/8 기준)",
+       "url": "https://glasswallet.com/calculate/youth-future-savings/eligibility",
+       "kind": "secondary",
+       "published": null
+      }
+     ],
+     "note": "3차 모집부터 일반형 소득 요건이 없어져요. 신청 날짜는 아직 발표되지 않았어요."
+    }
+   ]
+  },
+  {
+   "id": "housing-saving",
+   "area": "money",
+   "name": "청년주택드림 청약통장",
+   "agency": "국토교통부",
+   "short": "청약통장",
+   "one": "최대 연 4.5% 금리와 소득공제를 받는 청약통장이에요",
+   "applyUrl": "https://www.molit.go.kr/2024dreamaccount/main.jsp",
+   "applyAt": "청약통장 취급 은행",
+   "contact": "1599-0001",
+   "docs": [
+    {
+     "name": "소득확인증명서",
+     "how": "홈택스에서 떼요",
+     "auto": false
+    },
+    {
+     "name": "병적증명서",
+     "how": "군 복무로 연령이나 소득 요건을 인정받을 때 필요해요",
+     "auto": false
+    }
+   ],
+   "exclusiveWith": [],
+   "selfChecks": [
+    "기존 주택청약종합저축은 은행에서 전환할 수 있어요",
+    "이미 당첨된 통장은 전환할 수 없어요"
+   ],
+   "editions": [
+    {
+     "id": "now",
+     "label": "현재 기준",
+     "basis": "notice",
+     "medianYear": 2026,
+     "window": {
+      "kind": "always",
+      "start": "2026-01-01"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 19~34세예요 (군 복무 기간만큼 최대 40세)",
+       "field": "birthYear",
+       "min": 19,
+       "max": 34,
+       "ext": 6
+      },
+      {
+       "id": "no-home",
+       "type": "enum",
+       "label": "무주택이에요",
+       "field": "ownsHome",
+       "met": {
+        "no": "집을 갖고 있지 않아요"
+       },
+       "unmet": {
+        "yes": "집을 갖고 있으면 대상이 아니에요"
+       }
+      },
+      {
+       "id": "salary",
+       "type": "annual",
+       "label": "연 소득이 7,000만 원 이하예요",
+       "field": "income",
+       "max": 7000,
+       "grey": 5000,
+       "greyReason": "5,000만~7,000만 원 구간은 2026년 10월에 완화가 발표됐어요. 은행에서 적용 여부를 확인하세요"
+      },
+      {
+       "id": "reported",
+       "type": "enum",
+       "label": "작년에 신고된 소득이 있어요",
+       "field": "lastYearIncome",
+       "met": {
+        "yes": "신고된 소득이 있어요"
+       },
+       "unknown": {
+        "no": "소득이 없으면 보통 가입할 수 없지만, 현역 복무 중이거나 전역했다면 병적증명서로 가입할 수 있어요"
+       }
+      }
+     ],
+     "benefit": {
+      "calc": "text",
+      "text": "최대 연 4.5% 금리, 납입액 연 300만 원까지 40% 소득공제",
+      "count": false
+     },
+     "sources": [
+      {
+       "title": "국토교통부 · 청년주택드림 청약통장",
+       "url": "https://www.molit.go.kr/2024dreamaccount/main.jsp",
+       "kind": "official",
+       "published": null
+      },
+      {
+       "title": "SBS Biz · 소득 기준 7천만 원으로 완화",
+       "url": "https://biz.sbs.co.kr/amp/article/20000339479",
+       "kind": "press",
+       "published": "2026-10-12"
+      }
+     ]
+    }
+   ],
+   "img": "home"
+  },
+  {
+   "id": "culture-pass",
+   "area": "money",
+   "name": "청년문화패스",
+   "agency": "문화체육관광부",
+   "short": "문화패스",
+   "one": "공연, 전시, 영화, 도서, 체육에 쓰는 지원금이에요",
+   "applyUrl": "https://youthculturepass.or.kr",
+   "applyAt": "2027년 신청 안내 확인",
+   "contact": "공고 후 확인",
+   "docs": [
+    {
+     "name": "본인 인증",
+     "how": "온라인에서 휴대폰으로 인증해요",
+     "auto": false
+    }
+   ],
+   "exclusiveWith": [],
+   "selfChecks": [
+    "정해진 예매처에서만 쓸 수 있어요"
+   ],
+   "editions": [
+    {
+     "id": "2027",
+     "label": "2027년 기준",
+     "basis": "announced",
+     "medianYear": 2027,
+     "ageAt": "2027-01-01",
+     "window": {
+      "kind": "expected",
+      "ref": [],
+      "text": "2027년 시행, 신청 날짜 발표 전"
+     },
+     "conditions": [
+      {
+       "id": "age",
+       "type": "age",
+       "label": "만 19~34세예요",
+       "field": "birthYear",
+       "min": 19,
+       "max": 34
+      }
+     ],
+     "benefit": {
+      "calc": "culture",
+      "count": true
+     },
+     "sources": [
+      {
+       "title": "정책브리핑 · 2027년 청년문화예술패스 변경",
+       "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148975643",
+       "kind": "official",
+       "published": null
+      },
+      {
+       "title": "머니투데이방송 · 2027년 문체부 예산 확정",
+       "url": "https://news.mtn.co.kr/article/2026120314510244220",
+       "kind": "press",
+       "published": "2026-12-03"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
